@@ -26,10 +26,10 @@ public class MinioStorageService implements FileStorageService {
     public String upload(Path file, String originalFilename) throws Exception {
         String objectKey = UUID.randomUUID() + "_" + originalFilename;
 
-        // Пытаемся определить content-type файла
+        // пытаемся определить content-type файла
         String contentType = Files.probeContentType(file);
 
-        // Обязательная защита: MinIO не принимает null
+        // минио не принимает null
         if (contentType == null || contentType.isBlank()) {
             contentType = "application/octet-stream";
         }

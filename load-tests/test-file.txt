@@ -1,0 +1,1 @@
+Hello from k6 async test

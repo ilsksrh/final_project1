@@ -40,7 +40,6 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<FileUploadResponse> handleGenericException(Exception ex) {
-        // В продакшене здесь лучше логировать ex в Sentry/ELK
         return ResponseEntity
                 .internalServerError()
                 .body(FileUploadResponse.failed("Внутренняя ошибка сервера. Попробуйте позже."));
